@@ -14,6 +14,19 @@
 bash <(curl -fsSL https://raw.githubusercontent.com/CqJaycc/3xui-relay-swap/main/install.sh)
 ```
 
+GitHub 连不上时用 jsDelivr 镜像（内容一致）：
+
+```bash
+bash <(curl -fsSL https://cdn.jsdelivr.net/gh/CqJaycc/3xui-relay-swap@main/install.sh)
+```
+
+也可以用引导脚本 `relay-install.sh`：在 GitHub raw / 旧仓库 / jsDelivr 之间自动切换，下载后先校验再执行，参数原样传给 install.sh。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CqJaycc/3xui-relay-swap/main/relay-install.sh -o relay-install.sh
+bash relay-install.sh          # 安装/更新；--uninstall / --local F / --keep / -h
+```
+
 - 没装过 3xui-relay：先自动下载作者最新安装脚本并运行，按提示回答即可
 - 装过了：作者有新版就把管理脚本升级过去（面板、节点、链接不变，旧版留备份）。升级前先自检 relay-swap 能不能配合新版，不能就保持现有版本
 - 然后装 relay-swap，并把菜单第 5 项改成批量替换（作者菜单代码变了就跳过这步，直接用 `relay-swap` 命令）
